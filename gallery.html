@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Our Love Story</h1>
+        <p id="anniversary-tracker">Kita udah bareng selama 478 hari 💞</p>
+        
+        <nav>
+            <a href="#gallery" class="nav-link">Moments</a>
+            <a href="#timeline" class="nav-link">Journey</a>
+            <a href="#message-box" class="nav-link">Leave a Message</a>
+        </nav>
+    </header>
+
+    <main id="gallery" class="photo-gallery">
+        </main>
+
+    <section id="timeline" class="timeline-section">
+        <h2 data-aos="fade-up">Our Journey Through Time</h2>
+        <div class="timeline-container">
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-content">
+                    <h3>First Time We Met</h3>
+                    <span class="date">15 June 2024</span>
+                    <p>That day at my house — simple, but somehow it felt special. Who knew that moment would mark the start of something so beautiful? 💫</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-content">
+                    <h3>Our First Date</h3>
+                    <span class="date">26 June 2024</span>
+                    <p>At Seblak Ceu Haji, laughing between bites and feeling the warmth of your presence. Who would’ve thought spicy food could taste sweeter with you around? ❤️</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-content">
+                    <h3>First Anniversary</h3>
+                    <span class="date">15 June 2025</span>
+                    <p>A walk through Palutungan, watching Kuningan city from above — just us, our laughter, and the quiet promise of forever. Here’s to more memories like this. 🥂</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="message-box" class="message-box-section">
+        <h2>A Little Note For You</h2>
+        <div class="message-form" data-aos="fade-up">
+            <textarea id="message-input" placeholder="Write something sweet here..." rows="5"></textarea>
+            <div class="form-row">
+                <input type="text" id="name-input" placeholder="Your name">
+                <button id="send-message-btn">Send with Love</button>
+            </div>
+        </div>
+        <div class="message-display-area" id="message-display-area">
+            <h3>Sweet Notes From You:</h3>
+        </div>
+    </section>
+
+    <section id="upload-section">
+        <h2>Add a New Memory ✨</h2>
+        <div class="upload-form-container">
+            <div class="upload-wrapper">
+                <label for="photoUpload" class="custom-file-upload">Choose a Photo</label>
+                <span id="file-name">No file chosen</span>
+            </div>
+            <input type="file" id="photoUpload" accept="image/*">
+
+            <input type="text" id="captionInput" placeholder="Write a sweet caption for this moment...">
+            
+            <button id="addPhotoButton">Add Photo</button>
+        </div>
+    </section>
+    
+    <div id="lightbox" class="lightbox">
+        <span class="close-button">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <div id="love-letter" class="love-letter-page">
+        <div class="love-letter-content">
+            <span id="close-letter-btn" class="close-button">&times;</span>
+            <h2>For My Dearest,</h2>
+            <p>
+                <br>
+                Aku hanya ingin bilang, terima kasih. Terima kasih telah menjadi tempatku pulang, sahabat terbaikku, dan petualangan terindahku. Hidup jauh lebih seru saat ada kamu di dalamnya. Aku mencintaimu, selalu.
+                <br><br>
+                Selalu milikmu,
+                <br>
+                Pacarmu
+            </p>
+        </div>
+    </div>
+    
+    <audio id="background-music" src="love.mp3" loop></audio>
+
+    <div class="controls-container">
+        <button id="open-letter-btn">💌</button>
+        <button id="music-toggle-btn">▶️</button>
+        <button id="theme-toggle-btn">🌙</button>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

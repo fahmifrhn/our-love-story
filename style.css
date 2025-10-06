@@ -1,0 +1,622 @@
+/* Import Font Estetik: Playfair Display, Lora, & Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400&display=swap');
+
+/* ================================================ */
+/* STYLING HALAMAN LOGIN                            */
+/* ================================================ */
+
+.login-page {
+    background: linear-gradient(135deg, #fce3ec, #fdfaf8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-container {
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.login-box h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #5c5252;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #a38a8a;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #5c5252;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #f4e1e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #d18a8a;
+    box-shadow: 0 0 10px #f4e1e1;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background-color: #d18a8a;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-box button:hover {
+    background-color: #c57b7b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.error-message {
+    margin-top: 15px;
+    color: #c53939;
+    font-size: 0.9rem;
+    height: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.error-message.show {
+    opacity: 1;
+}
+
+/* ================================================ */
+/* STYLING HALAMAN GALERI & KONTEN UTAMA            */
+/* ================================================ */
+
+/* Variabel Warna Tema Romantis (Soft & Warm) */
+:root {
+    --primary-color: #f4e1e1; /* Soft Pink Blush */
+    --secondary-color: #a38a8a; /* Muted Taupe */
+    --background-color: #fdfaf8; /* Warm Off-white */
+    --text-color: #5c5252; /* Soft Charcoal */
+    --accent-color: #d18a8a; /* Dusty Rose */
+    --card-bg-color: #ffffff;
+    --shadow-color: rgba(163, 138, 138, 0.1); /* Shadow lebih soft */
+}
+
+/* Variabel Warna Tema Gelap (Elegan & Romantis) */
+body.dark-mode {
+    --primary-color: #a38a8a;
+    --secondary-color: #d1c4e9;
+    --background-color: #2c2828; /* Dark Chocolate */
+    --text-color: #e0dcdc;
+    --accent-color: #f4c2c2; /* Pastel Pink */
+    --card-bg-color: #3d3838;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Lora', serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    text-align: center;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Header & Navigasi */
+header {
+    padding: 5rem 1.5rem;
+    background-color: transparent;
+    border-bottom: 1px solid var(--primary-color);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0;
+    color: var(--text-color);
+}
+
+#anniversary-tracker {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    font-style: italic;
+    color: var(--secondary-color);
+}
+
+nav {
+    margin-top: 30px;
+}
+
+nav a {
+    color: var(--accent-color);
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: 400;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+nav a:hover {
+    color: var(--text-color);
+    letter-spacing: 1px;
+}
+
+/* Animasi Polaroid */
+@keyframes polaroid-fall {
+    0% { transform: translateY(-100%) rotateZ(15deg); opacity: 0; }
+    100% { transform: translateY(0) rotateZ(0deg); opacity: 1; }
+}
+
+/* Galeri Foto */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 3rem;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.photo-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 10px solid #fff;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: polaroid-fall 0.6s ease-out forwards;
+    opacity: 0;
+    background-color: #fff;
+}
+
+.empty-gallery-message {
+    padding: 5rem 2rem;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    text-align: center;
+    grid-column: 1 / -1; /* Tambahkan baris ini */
+}
+
+/* Styling untuk Tombol Hapus Foto */
+.delete-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 25px;
+    height: 25px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0; /* Sembunyikan secara default */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 10;
+}
+
+/* Tampilkan tombol hapus saat mouse hover di atas foto */
+.photo-item:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    background-color: #e91e63; /* Warna aksen saat di-hover */
+    transform: scale(1.1);
+}
+
+.photo-item:hover {
+    transform: scale(1.03) rotate(1deg);
+    box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.1) contrast(0.95);
+    transition: filter 0.4s ease;
+}
+
+.photo-item:hover img {
+    filter: sepia(0) contrast(1);
+}
+
+.photo-item .caption {
+    padding: 15px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--secondary-color);
+    background-color: #fff;
+}
+
+/* GANTIKAN BLOK CSS UPLOAD LAMA DENGAN INI */
+
+#upload-section {
+    padding: 4rem 1.5rem;
+    background-color: var(--card-bg-color); /* Warna latar yang lembut */
+}
+
+#upload-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+    color: var(--accent-color);
+}
+
+.upload-form-container {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Jarak antar elemen form */
+}
+
+/* Menyembunyikan input file default */
+#upload-section input[type="file"] {
+    display: none;
+}
+
+/* Wrapper untuk tombol upload kustom dan nama file */
+.upload-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px dashed var(--primary-color);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Styling Tombol Upload Kustom */
+.custom-file-upload {
+    display: inline-block;
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.custom-file-upload:hover {
+    background-color: #c57b7b;
+}
+
+/* Styling untuk menampilkan nama file yang dipilih */
+#file-name {
+    margin-left: 15px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+/* Styling untuk input caption dan tombol add photo */
+#upload-section #captionInput {
+    width: 100%;
+    max-width: none; /* Hapus batasan max-width sebelumnya */
+    box-sizing: border-box;
+}
+
+#upload-section #addPhotoButton {
+    width: auto; /* Lebar tombol menyesuaikan konten */
+    align-self: center; /* Posisi tombol di tengah */
+}
+
+/* ================================================ */
+/* STYLING TIMELINE BARU (REVISI FINAL)             */
+/* ================================================ */
+
+.timeline-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 50%;
+    width: 2px;
+    background-color: var(--primary-color);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+    width: 50%;
+    align-self: flex-start;
+}
+
+.timeline-item:nth-child(even) {
+    align-self: flex-end;
+    justify-content: flex-start;
+}
+
+.timeline-point {
+    width: 16px;
+    height: 16px;
+    background-color: var(--background-color);
+    border: 3px solid var(--accent-color);
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(odd) .timeline-point {
+    right: -48px;
+}
+
+.timeline-item:nth-child(even) .timeline-point {
+    left: -48px;
+}
+
+.timeline-content {
+    padding: 20px 25px;
+    background-color: var(--card-bg-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    text-align: left;
+    width: calc(100% - 40px);
+}
+
+.timeline-content h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-color);
+    margin-top: 0;
+}
+
+.timeline-content .date {
+    font-size: 0.8rem;
+    font-style: italic;
+    margin-bottom: 10px;
+    display: block;
+    color: var(--secondary-color);
+}
+
+/* ================================================ */
+/* STYLING LAINNYA                                  */
+/* ================================================ */
+
+/* Form Pesan & Upload */
+/* GANTIKAN BLOK CSS LAMA ANDA DENGAN INI */
+
+.message-form {
+    max-width: 600px;
+    margin: 2rem auto;
+    display: flex; /* Mengaktifkan Flexbox */
+    flex-direction: column; /* Mengatur item secara vertikal */
+    gap: 15px; /* Memberi jarak antar baris */
+}
+
+/* Baris baru untuk input nama dan tombol */
+.form-row {
+    display: flex;
+    gap: 10px; /* Jarak antara input nama dan tombol */
+}
+
+/* Styling umum untuk textarea dan input */
+.message-form textarea,
+.message-form input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--primary-color);
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Penting untuk perhitungan lebar */
+}
+
+/* Membuat input nama mengisi sisa ruang */
+.form-row input {
+    flex: 1; /* Fleksibel, mengisi ruang yang tersedia */
+}
+
+/* Menghilangkan margin bawah yang tidak perlu lagi */
+.message-form textarea, .form-row {
+    margin-bottom: 0;
+}
+
+.message-form textarea:focus,
+.message-form input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+.message-form button {
+    padding: 12px 25px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    white-space: nowrap; /* Mencegah teks tombol terpotong */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.message-form button:hover {
+    background-color: #c57b7b;
+    transform: translateY(-2px);
+}
+
+/* Lightbox & Surat Cinta */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(44, 40, 40, 0.9);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.5s;
+}
+.lightbox-content {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 5px;
+}
+.lightbox-caption {
+    color: #ccc;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-family: 'Lora', serif;
+}
+.close-button {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.close-button:hover {
+    color: var(--accent-color);
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.love-letter-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(44, 40, 40, 0.95);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.love-letter-page.visible {
+    opacity: 1;
+    visibility: visible;
+}
+.love-letter-content {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    transform: scale(0.7);
+    transition: transform 0.5s ease;
+}
+.love-letter-page.visible .love-letter-content {
+    transform: scale(1);
+}
+
+/* Tombol Kontrol */
+.controls-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.controls-container button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid var(--primary-color);
+    background-color: var(--card-bg-color);
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.controls-container button:hover {
+    transform: scale(1.1);
+    background-color: var(--accent-color);
+    color: white;
+}
